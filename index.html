@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Two-key snake</title>
+  <meta name="claude:search" content="A 2D snake game on a 20 by 20 grid that you can play with the left and right arrow keys, then train a small neural network to play. Three modes: Play, Train with a live chart of average score, and Watch AI, both with a live diagram of the network's 11 inputs, 128 hidden neurons and 3 scores. Training can be watched move by move or run at full speed. A deep Q-learning (DQN) reinforcement learning demo in plain JavaScript. Dark purple board in a red case on yellow.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Snake</h1>
+    <nav aria-label="Mode">
+      <button id="tab-play" data-tab="play">Play</button>
+      <button id="tab-train" data-tab="train">Train</button>
+      <button id="tab-watch" data-tab="watch">Watch AI</button>
+    </nav>
+  </header>
+
+  <main>
+    <div>
+      <div class="case">
+        <canvas id="board" role="img" aria-label="Snake game board"></canvas>
+        <div id="overlay">
+          <p id="message">Ready?</p>
+          <button id="start">Play</button>
+        </div>
+      </div>
+      <div class="turns only-play">
+        <button id="turn-left">Turn left</button>
+        <button id="turn-right">Turn right</button>
+      </div>
+    </div>
+
+    <section class="case net not-play">
+      <canvas id="net" role="img" aria-label="Diagram of the neural network: 11 inputs, 128 hidden neurons and 3 outputs"></canvas>
+    </section>
+
+    <section class="side">
+      <dl>
+        <div class="big"><dt id="label-0"></dt><dd id="value-0"></dd></div>
+        <div class="big"><dt id="label-1"></dt><dd id="value-1"></dd></div>
+        <div><dt id="label-2"></dt><dd id="value-2"></dd></div>
+        <div><dt id="label-3"></dt><dd id="value-3"></dd></div>
+      </dl>
+
+      <div class="controls">
+        <div class="speed not-train" role="group" aria-label="Speed">
+          <button id="speed-slow" data-ms="160">Slow</button>
+          <button id="speed-normal" data-ms="100">Normal</button>
+          <button id="speed-fast" data-ms="65">Fast</button>
+          <button id="speed-turbo" data-ms="20">Turbo</button>
+        </div>
+        <div class="speed only-train" role="group" aria-label="Training speed">
+          <button id="rate-normal" data-rate="10">Normal</button>
+          <button id="rate-turbo" data-rate="50">Turbo</button>
+          <button id="rate-turbo10" data-rate="500">Turbo ×10</button>
+          <button id="rate-max" data-rate="max">Max</button>
+        </div>
+        <div class="buttons">
+          <button id="pause">Play</button>
+          <button id="erase" class="only-train">Erase and start over</button>
+        </div>
+      </div>
+
+      <div class="progress only-train">
+        <h2>Apples per game</h2>
+        <p id="reading"></p>
+        <svg id="chart" role="img" aria-label="Line chart of the average score as training goes on"></svg>
+      </div>
+
+      <div class="notes">
+        <p id="help"></p>
+        <p id="net-help" class="not-play"></p>
+        <p id="trained" class="not-train"></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="brain only-play">
+    <div>
+      <h2>What the network sees</h2>
+      <ul id="inputs"></ul>
+    </div>
+    <div>
+      <h2>Its score for each move</h2>
+      <ul id="outputs"></ul>
+    </div>
+  </section>
+
+  <!-- Order matters: each file uses what the ones above it define. -->
+  <script src="game.js"></script>
+  <script src="brain.js"></script>
+  <script src="network.js"></script>
+  <script src="trainer.js"></script>
+  <script src="render.js"></script>
+  <script src="view.js"></script>
+  <script src="network-view.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
