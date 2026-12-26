@@ -1,10 +1,12 @@
 # Two-key snake
 
+**[Play it here](https://aakhalilian.github.io/snake-2d/)**
+
 A snake game you can play with two keys, then train a small neural network to play for you, right in the browser.
 
 The network, backpropagation and deep Q-learning (DQN) are all written from scratch in plain JavaScript. There are no machine learning libraries, no dependencies and no build step, and the code is commented to be read as a way of learning how it works.
 
-## Run it
+## Run it locally
 
 Clone the repo and open `index.html` in a browser:
 
